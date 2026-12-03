@@ -269,7 +269,7 @@ body.filter-recommended .spec-panel .table-scroll table { min-width: 0 !importan
 
 <section class="products">
  <div class="filter-heading"><div><div class="eyebrow">SHOPPING ASSISTANCE</div><h2 id="productSectionTitle">Recommended for You</h2></div><button id="allEarbudsBtn" class="all-earbuds-btn" type="button" aria-pressed="false">▦&nbsp;&nbsp;All Earbuds</button></div>
-<p id="filterMessage" class="filter-message">Based on your shopping priorities, the product below is shown as the recommended option.</p>
+<p id="filterMessage" class="filter-message" hidden></p>
  <div class="product-grid filtering-grid">
   <article class="product-card" data-filter-product="A"><img src="assets/earbuds-a.jpg" alt="Alvena"><div class="product-copy"><div class="option">WIRELESS EARBUDS</div><h3>Alvena</h3><div class="price">$139</div><button class="rating rating-btn" data-product="A" aria-expanded="false">★ 4.5 <span>Customer rating</span></button><button class="details-btn" data-product="A">View Details</button><div class="details about-item" id="details-A">
 <h4>About this item</h4>
@@ -380,7 +380,7 @@ body.filter-recommended .spec-panel .table-scroll table { min-width: 0 !importan
   document.querySelectorAll('.product-card.active-popup').forEach(function(c){c.classList.remove('active-popup');});
   const all=g.classList.toggle('show-all'); b.setAttribute('aria-pressed',all?'true':'false');
   h.textContent=all?'All Earbuds':'Recommended for You';
-  m.textContent=all?'All three available products are shown below.':'Based on your shopping priorities, the product below is shown as the recommended option.';
+  m.textContent=all?'All three available products are shown below.':''; m.hidden=!all;
   b.innerHTML=all?'★&nbsp;&nbsp;Recommended for You':'▦&nbsp;&nbsp;All Earbuds';
   document.body.classList.toggle('filter-recommended',!all);
   var scope=document.getElementById('specScope');
